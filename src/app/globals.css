@@ -1,0 +1,163 @@
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-display: 'Syne', sans-serif;
+  --font-body: 'DM Sans', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  --bg-primary: #0a0f1e;
+  --bg-secondary: #0f1629;
+  --bg-tertiary: #141c35;
+  --bg-card: #111827;
+  --bg-card-hover: #1a2340;
+  --border: rgba(255,255,255,0.07);
+  --border-active: rgba(98, 114, 240, 0.4);
+  --text-primary: #f0f4ff;
+  --text-secondary: #8899b5;
+  --text-muted: #4a5880;
+  --accent: #6272f0;
+  --accent-bright: #818cf8;
+  --success: #22d3a5;
+  --warning: #f59e0b;
+  --danger: #f43f5e;
+  --purple: #a78bfa;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+}
+::-webkit-scrollbar-thumb {
+  background: #2a3558;
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
+
+/* Utility classes */
+@layer components {
+  .card {
+    @apply bg-[#111827] border border-white/[0.07] rounded-2xl;
+  }
+
+  .card-hover {
+    @apply hover:bg-[#1a2340] hover:border-white/10 transition-all duration-200;
+  }
+
+  .btn-primary {
+    @apply bg-brand-600 hover:bg-brand-500 text-white font-medium rounded-xl px-5 py-2.5 transition-all duration-200 hover:shadow-glow active:scale-[0.98];
+  }
+
+  .btn-secondary {
+    @apply bg-white/5 hover:bg-white/10 border border-white/10 text-white font-medium rounded-xl px-5 py-2.5 transition-all duration-200;
+  }
+
+  .btn-ghost {
+    @apply hover:bg-white/5 text-[var(--text-secondary)] hover:text-white font-medium rounded-xl px-4 py-2 transition-all duration-200;
+  }
+
+  .input {
+    @apply w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder:text-white/30 focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500/40 transition-all duration-200 text-sm;
+  }
+
+  .label {
+    @apply text-xs font-medium text-[var(--text-secondary)] uppercase tracking-wider mb-1.5;
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-1 text-xs font-medium px-2.5 py-1 rounded-full;
+  }
+
+  .badge-success {
+    @apply bg-emerald-500/10 text-emerald-400;
+  }
+
+  .badge-danger {
+    @apply bg-red-500/10 text-red-400;
+  }
+
+  .badge-warning {
+    @apply bg-amber-500/10 text-amber-400;
+  }
+
+  .badge-blue {
+    @apply bg-blue-500/10 text-blue-400;
+  }
+
+  .badge-purple {
+    @apply bg-purple-500/10 text-purple-400;
+  }
+
+  .section-title {
+    @apply font-display font-bold text-xl text-white;
+  }
+}
+
+/* Gradient text */
+.gradient-text {
+  background: linear-gradient(135deg, #818cf8 0%, #6272f0 40%, #22d3a5 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Mesh gradient backgrounds */
+.mesh-bg {
+  background:
+    radial-gradient(ellipse at 20% 20%, rgba(98, 114, 240, 0.15) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 80%, rgba(34, 211, 165, 0.08) 0%, transparent 60%),
+    radial-gradient(ellipse at 50% 50%, rgba(167, 139, 250, 0.05) 0%, transparent 70%),
+    #0a0f1e;
+}
+
+/* Glow effects */
+.glow-accent {
+  box-shadow: 0 0 30px rgba(98, 114, 240, 0.25);
+}
+
+/* Shimmer animation for skeleton loading */
+.shimmer {
+  background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.04) 50%, transparent 100%);
+  background-size: 200% 100%;
+  animation: shimmer 2s linear infinite;
+}
+
+/* Staggered animation delays */
+.delay-100 { animation-delay: 100ms; }
+.delay-200 { animation-delay: 200ms; }
+.delay-300 { animation-delay: 300ms; }
+.delay-400 { animation-delay: 400ms; }
+.delay-500 { animation-delay: 500ms; }
+
+/* Number display font */
+.font-num {
+  font-family: var(--font-mono);
+  font-feature-settings: 'tnum';
+}
